@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan Lusher — Embedded & Mobile Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b0f;
+      --surface: #0d1318;
+      --surface2: #131a20;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(245,158,11,0.3);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245,158,11,0.12);
+      --text: #d1d5db;
+      --text-dim: #6b7280;
+      --text-muted: #374151;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,158,11,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,158,11,0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main { position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(7,11,15,0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--amber);
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--amber); }
+
+    /* HERO */
+    .hero {
+      padding: 6rem 2.5rem 4.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 0.1s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 6.5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 0.2s forwards;
+    }
+
+    .hero-name .accent { color: var(--amber); }
+
+    .hero-tagline {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      max-width: 520px;
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 0.3s forwards;
+    }
+
+    .hero-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 0.4s forwards;
+    }
+
+    .stack-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      transition: all 0.2s;
+    }
+
+    .stack-badge:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--amber-dim);
+    }
+
+    /* DIVIDER */
+    .divider {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    .divider hr {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* SECTION */
+    .section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3.5rem 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface2);
+      transform: translateY(-2px);
+    }
+
+    .project-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .project-status {
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      border: 1px solid;
+      flex-shrink: 0;
+    }
+
+    .status-active {
+      color: var(--amber);
+      border-color: rgba(245,158,11,0.4);
+      background: var(--amber-dim);
+    }
+
+    .project-desc {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.63rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-default { color: var(--text-dim); background: rgba(255,255,255,0.05); }
+    .tag-c { color: #93c5fd; background: rgba(147,197,253,0.1); }
+    .tag-swift { color: #fb923c; background: rgba(251,146,60,0.1); }
+    .tag-py { color: #86efac; background: rgba(134,239,172,0.1); }
+    .tag-js { color: #fde047; background: rgba(253,224,71,0.1); }
+    .tag-hw { color: #d8b4fe; background: rgba(216,180,254,0.1); }
+
+    .project-link {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover { gap: 0.8rem; }
+
+    .project-link svg {
+      width: 11px;
+      height: 11px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .skill-group-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .skill-item {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .skill-item::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(245,158,11,0.4);
+      flex-shrink: 0;
+    }
+
+    /* ABOUT BLURB */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.9;
+    }
+
+    .about-text p + p { margin-top: 1rem; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+
+    .stat-value {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    footer a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { padding: 3.5rem 1.5rem 3rem; }
+      .section { padding: 2.5rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <nav>
+    <span class="nav-logo">RL_00</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Stack</a>
+      <a href="https://github.com/lusher00" target="_blank">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-label">Embedded Systems · Mobile · Robotics</p>
+    <h1 class="hero-name">Ryan<br><span class="accent">Lusher</span></h1>
+    <p class="hero-tagline">
+      I build real-time embedded systems, robotic control loops, and native mobile apps.
+      From bare-metal C firmware on BeagleBone to SwiftUI on iPhone — hardware to hand.
+    </p>
+    <div class="hero-stack">
+      <span class="stack-badge">C / Embedded Linux</span>
+      <span class="stack-badge">Swift / SwiftUI</span>
+      <span class="stack-badge">BeagleBone Blue</span>
+      <span class="stack-badge">Raspberry Pi 5</span>
+      <span class="stack-badge">ESP32</span>
+      <span class="stack-badge">Python</span>
+      <span class="stack-badge">Node.js</span>
+      <span class="stack-badge">RoboClaw</span>
+      <span class="stack-badge">PID Control</span>
+      <span class="stack-badge">Mobile Dev</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <span class="section-label">// About</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I work at the intersection of hardware and software — writing C firmware for real-time control systems,
+          designing PID cascade controllers, and building the mobile apps that talk to them.
+        </p>
+        <p>
+          My current focus is <strong style="color: #e5e7eb;">balance_bot</strong>, a self-balancing robot with a
+          three-controller cascade running on BeagleBone Blue, a dual-board vision pipeline on Raspberry Pi 5 + Hailo AI,
+          and a native iOS tuning app.
+        </p>
+        <p>
+          I care about the full stack: from interrupt latency and encoder tick math to WebSocket protocol design
+          and SwiftUI state management.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-value">5+</div>
+          <div class="stat-label">Active repos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">PID loops live</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Mobile apps built</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">BBB</div>
+          <div class="stat-label">Primary MCU</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-header">
+      <span class="section-label">// Projects</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <span class="project-name">balance_bot</span>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <p class="project-desc">
+          Self-balancing two-wheeled robot with a three-controller cascade on BeagleBone Blue.
+          D1 balance (MPU-9250 DMP), D2 position-hold, D3 differential steering.
+          Dual-board architecture: BBB handles hard real-time balance; Pi 5 handles vision, LiDAR, and Xbox controller input.
+        </p>
+        <div class="project-tags">
+          <span class="tag tag-c">C</span>
+          <span class="tag tag-js">Node.js</span>
+          <span class="tag tag-py">Python</span>
+          <span class="tag tag-hw">BeagleBone Blue</span>
+          <span class="tag tag-hw">RoboClaw 2x15A</span>
+          <span class="tag tag-hw">MPU-9250</span>
+          <span class="tag tag-hw">SBUS</span>
+        </div>
+        <a class="project-link" href="https://github.com/lusher00/balance_bot" target="_blank">
+          View on GitHub
+          <svg viewBox="0 0 16 16"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="5,3 13,3 13,11"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <span class="project-name">BBotTuneHUD</span>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <p class="project-desc">
+          Native iOS app for real-time balance_bot tuning over WebSocket.
+          Live PID sliders, multi-series graph views for D1/D2/D3 controllers, RoboClaw drive mode picker,
+          encoder controls, and battery voltage + board temperature telemetry.
+        </p>
+        <div class="project-tags">
+          <span class="tag tag-swift">SwiftUI</span>
+          <span class="tag tag-swift">Swift</span>
+          <span class="tag tag-default">WebSocket</span>
+          <span class="tag tag-default">iOS 17+</span>
+        </div>
+        <a class="project-link" href="https://github.com/lusher00/BBotTuneHUD" target="_blank">
+          View on GitHub
+          <svg viewBox="0 0 16 16"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="5,3 13,3 13,11"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <span class="project-name">SpinHUD</span>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <p class="project-desc">
+          POV LED persistence-of-vision display — 34 NeoPixels spinning at ~1000 RPM.
+          Custom optical sync encoder (16 posts + 1 wide sync post). ESP32 firmware with
+          deferred ISR frame rendering and a SwiftUI iOS companion app over BLE.
+        </p>
+        <div class="project-tags">
+          <span class="tag tag-c">C++ / Arduino</span>
+          <span class="tag tag-swift">SwiftUI</span>
+          <span class="tag tag-hw">ESP32</span>
+          <span class="tag tag-hw">NeoPixel</span>
+          <span class="tag tag-hw">BLE</span>
+        </div>
+        <a class="project-link" href="https://github.com/lusher00" target="_blank">
+          View on GitHub
+          <svg viewBox="0 0 16 16"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="5,3 13,3 13,11"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <span class="project-name">roboclaw-util</span>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <p class="project-desc">
+          RoboClaw diagnostics toolkit: CLI utility, full ncurses TUI with live voltage/temp/current/encoder/speed panels,
+          and a stdlib-only early-boot reset script. Supports all packet serial commands
+          at 460800 baud.
+        </p>
+        <div class="project-tags">
+          <span class="tag tag-py">Python</span>
+          <span class="tag tag-hw">RoboClaw</span>
+          <span class="tag tag-default">ncurses</span>
+          <span class="tag tag-default">Serial</span>
+        </div>
+        <a class="project-link" href="https://github.com/lusher00/roboclaw-util" target="_blank">
+          View on GitHub
+          <svg viewBox="0 0 16 16"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="5,3 13,3 13,11"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <span class="project-name">Hailo Vision Pipeline</span>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <p class="project-desc">
+          Edge AI inference on Raspberry Pi 5 + Hailo-8L accelerator. Object detection
+          and cat tracking via IMX477 camera with MJPEG streaming. LiDAR (LDS-007) integration
+          for spatial awareness. DKMS-managed kernel module across updates.
+        </p>
+        <div class="project-tags">
+          <span class="tag tag-py">Python</span>
+          <span class="tag tag-hw">Raspberry Pi 5</span>
+          <span class="tag tag-hw">Hailo-8L</span>
+          <span class="tag tag-hw">LiDAR</span>
+          <span class="tag tag-default">DKMS</span>
+        </div>
+        <a class="project-link" href="https://github.com/lusher00" target="_blank">
+          View on GitHub
+          <svg viewBox="0 0 16 16"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="5,3 13,3 13,11"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <span class="section-label">// Stack</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-label">Firmware / Embedded</div>
+        <div class="skill-list">
+          <span class="skill-item">C (bare-metal, POSIX)</span>
+          <span class="skill-item">BeagleBone Blue / BBB</span>
+          <span class="skill-item">ESP32 / Arduino</span>
+          <span class="skill-item">I²C, UART, SPI, GPIO</span>
+          <span class="skill-item">IMU / DMP integration</span>
+          <span class="skill-item">SBUS RC protocols</span>
+          <span class="skill-item">PID cascade control</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Mobile</div>
+        <div class="skill-list">
+          <span class="skill-item">Swift / SwiftUI</span>
+          <span class="skill-item">WebSocket clients</span>
+          <span class="skill-item">Core Bluetooth (BLE)</span>
+          <span class="skill-item">Real-time data viz</span>
+          <span class="skill-item">Combine / async/await</span>
+          <span class="skill-item">App Store deployment</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Software / Infra</div>
+        <div class="skill-list">
+          <span class="skill-item">Python (CLI, TUI, scripts)</span>
+          <span class="skill-item">Node.js / WebSocket bridge</span>
+          <span class="skill-item">systemd / embedded Linux</span>
+          <span class="skill-item">Make / rsync / SSH</span>
+          <span class="skill-item">Git / GitHub</span>
+          <span class="skill-item">ncurses TUI</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Hardware</div>
+        <div class="skill-list">
+          <span class="skill-item">RoboClaw 2x15A motor driver</span>
+          <span class="skill-item">Raspberry Pi 5 + Hailo-8L</span>
+          <span class="skill-item">MPU-9250 IMU</span>
+          <span class="skill-item">NeoPixel LED arrays</span>
+          <span class="skill-item">LDS-007 LiDAR</span>
+          <span class="skill-item">3S LiPo power systems</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <p>Built by Ryan Lusher</p>
+      <p><a href="https://github.com/lusher00" target="_blank">github.com/lusher00</a></p>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
